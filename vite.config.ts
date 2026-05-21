@@ -1,9 +1,11 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// No dev proxy needed — the OAuth flow has the engineer enter their full
-// Satori endpoint URL on the LoginScreen, and requests go to it directly
-// from the browser. There is no shared backend host to proxy through.
-export default defineConfig({
+// `base` only applies to production builds — local `npm run dev` keeps `/`.
+// GitHub Pages serves at https://<user>.github.io/<repo>/, so assets need
+// the repo-name prefix or they 404. If you ever rename the repo or move
+// to a custom domain at the apex, update or remove this prefix.
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "/satori-qa-validator/" : "/",
   plugins: [react()],
-});
+}));
