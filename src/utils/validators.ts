@@ -1,0 +1,1 @@
+export const isBottom = (s?: string) => ['parked', 'remove'].includes((s || '').toLowerCase());
